@@ -1,0 +1,46 @@
+Welcome to the Free-Code-Camp---Pig-Latin- wiki!
+
+
+# **Free Code Camp - Pig Latin **
+
+function translatePigLatin(str) {
+  var newStr, newStrID, firstVowel;
+  var vowel = ['a', 'e', 'i', 'o', 'u', 'y'];
+  var x = -1;
+  var z = 0;
+  var vowelFound = [];
+  var strLength = str.length;
+  newStr = str.split('');
+  while (x < 0) {
+    if (z > strLength) {
+      x = 0;
+    }
+    for (var y = 0; y < vowel.length; y++) {
+      newStrID = newStr.indexOf(vowel[y]);
+      if (newStrID == 0)
+      	{
+        firstVowel = 1;
+        }
+      if (newStrID > -1) {        
+        vowelFound.push(newStrID);
+        vowelFound.sort();
+        x = 0;
+      }
+    }
+ 		console.log(vowelFound) 
+    for (var stat = 0; stat<vowelFound[0]; stat++){
+    newStr.push(newStr[stat]);}
+   
+    var newStr2 = newStr.join('').substr(vowelFound[0]);
+    if (firstVowel == 1){
+    str =newStr2 + "way";
+    }else
+    {
+    str =newStr2 + "ay";}
+    z++;
+  }
+  console.log(str);
+
+}
+
+translatePigLatin("california");
